@@ -1,0 +1,114 @@
+/* VOICE a developer's site: calm, exact, with one live mechanism
+   IDEA an engineering blueprint of an agent that actually runs while you read
+   PICTURE the agent at work (hero console), then its circuit lighting up step by step as you scroll, over a 3D particle pictogram (Three.js) for each step
+   COLOUR slate paper or night slate, ink, one blue for live signals
+   TYPE IBM Plex Sans throughout, IBM Plex Mono only for real code
+   LAYOUT title across the top, text beside the live console; pinned circuit beside its steps; projects console; contact with a title block */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8FAFC,#0F172A);--surface:light-dark(#FFFFFF,#1E293B);--line:light-dark(#CBD5E1,#475569);--trace:light-dark(#CBD5E1,#334155);
+--ink:light-dark(#0F172A,#F1F5F9);--muted:light-dark(#475569,#94A3B8);--blue:light-dark(#1D4ED8,#60A5FA);--on-blue:light-dark(#FFFFFF,#0F172A);
+--grid:light-dark(rgba(29,78,216,.07),rgba(148,163,184,.08));--glow:light-dark(rgba(29,78,216,.22),rgba(96,165,250,.45))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.muted{color:var(--muted)}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:64px}
+.brand{font-weight:600;color:var(--ink);text-decoration:none}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.links a{color:var(--ink);text-decoration:none}
+.links a:hover{color:var(--blue)}
+.mode{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.hero{padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(44px,8.6vw,116px);line-height:.98;letter-spacing:-.04em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(32px,5vw,56px)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:30em;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-weight:600;text-decoration:none;border:1px solid var(--blue)}
+.btn:hover{color:var(--on-blue);background:color-mix(in srgb,var(--blue) 85%,var(--ink))}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.console{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,2.4vw,28px);box-shadow:0 0 0 6px color-mix(in srgb,var(--surface) 40%,transparent)}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.state{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.led{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.busy .led{background:var(--blue);box-shadow:0 0 0 4px var(--glow);animation:pulse 1s ease-in-out infinite alternate}
+.c-label{margin-top:18px;font-size:15px;color:var(--muted)}
+.goal{min-height:2.8em;margin-top:4px;font-size:clamp(19px,1.9vw,23px);line-height:1.4;font-weight:500}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--blue);animation:blink 1s steps(1) infinite}
+.plan{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);opacity:0;transition:opacity .25s,color .25s}
+.plan li.shown{opacity:1}
+.plan li.done{color:var(--ink)}
+.box{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--line);border-radius:3px;color:var(--on-blue)}
+.box svg{opacity:0}
+.plan li.run .box{border-color:var(--blue);animation:pulse .7s ease-in-out infinite alternate}
+.plan li.done .box{background:var(--blue);border-color:var(--blue)}
+.plan li.done .box svg{opacity:1}
+.note{margin-top:12px;font-size:14px;color:var(--muted)}
+.story{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:48px}
+.steps ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;color:var(--muted);transition:color .3s}
+.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--line);border-radius:4px;font-weight:600;font-size:15px;transition:all .3s}
+.steps li h3{font-size:20px;letter-spacing:-.01em;color:inherit;align-self:center}
+.steps li p{font-size:16px;max-width:34em}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.fig-scroll{position:relative;isolation:isolate;overflow-x:auto}
+#circuit{display:block;width:100%;height:auto;min-width:560px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.wire path{fill:none;stroke:var(--trace);stroke-width:2;transition:stroke .4s}
+.wire .sig{stroke:var(--blue);stroke-dasharray:6 18;opacity:0;transition:opacity .3s}
+.wire.on path{stroke:color-mix(in srgb,var(--blue) 40%,transparent)}
+.wire.on .sig{stroke:var(--blue);opacity:1;animation:flow .9s linear infinite}
+.wire circle{fill:var(--trace);transition:fill .4s}
+.wire.on circle{fill:var(--blue)}
+.node rect{fill:color-mix(in srgb,var(--surface) 74%,transparent);stroke:var(--line);stroke-width:1.5;transition:stroke .3s}
+.node.on rect{stroke:var(--blue);stroke-width:2.5;filter:drop-shadow(0 0 10px var(--glow))}
+.node text{fill:var(--ink);font-size:16px;font-weight:600;text-anchor:middle}
+.node .sub{fill:var(--muted);font-size:14px;font-weight:400}
+.run{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.run-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:16px 24px;border-bottom:1px solid var(--line);font-size:15px}
+.call{margin:0;padding:18px 24px;overflow-x:auto;border-bottom:1px solid var(--line);font:15px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+.call code{overflow-wrap:anywhere;white-space:pre-wrap}
+.repos{list-style:none;margin:0;padding:0}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;padding:20px 24px;border-top:1px solid var(--line)}
+.repo:first-child{border-top:0}
+.repo h3{font-size:22px;letter-spacing:-.01em}
+.repo h3 a{color:var(--ink);text-decoration:none}
+.repo h3 a:hover{color:var(--blue)}
+.repo .desc{grid-column:1;color:var(--muted);max-width:44em}
+.repo .meta{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:15px;color:var(--muted);white-space:nowrap}
+.repo .lang{color:var(--blue);font-weight:500}
+.reveal .repo{opacity:0}
+.reveal.go .repo{animation:rise .5s ease-out both}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:end}
+.contact .mail{margin-top:24px;font-size:clamp(22px,2.6vw,32px);font-weight:500;overflow-wrap:anywhere}
+.sheet{display:grid;grid-template-columns:180px minmax(0,1fr);border:2px solid var(--ink);background:var(--surface)}
+.portrait{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--surface));color:var(--line);font-size:14px;overflow:hidden}
+.portrait figcaption{color:var(--muted)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.cartouche{width:100%;border-collapse:collapse;font-size:16px}
+.cartouche th,.cartouche td{padding:11px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cartouche th{width:38%;border-right:1px solid var(--line);font-weight:400;font-size:14px;color:var(--muted)}
+.cartouche tr:last-child th,.cartouche tr:last-child td{border-bottom:0}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{to{box-shadow:0 0 0 7px transparent}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:900px){.story{height:330vh}.pin{position:sticky;top:64px;min-height:calc(100svh - 64px)}}
+@media(max-width:899px){.net{display:none}.hero-grid,.pin,.contact{grid-template-columns:minmax(0,1fr)}.hero-grid{align-items:start}}
+@media(max-width:600px){.nav .wrap{padding-block:10px}.sheet{grid-template-columns:minmax(0,1fr)}.portrait{border-right:0;border-bottom:1px solid var(--line)}.repo{grid-template-columns:minmax(0,1fr)}.repo .meta{grid-column:1;grid-row:auto;flex-direction:row;gap:16px;align-items:baseline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.wire.on .sig{opacity:0}.reveal .repo{opacity:1}}
