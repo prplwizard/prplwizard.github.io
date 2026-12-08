@@ -1,5 +1,5 @@
 import { CONFIG, CONTACT } from '../data.js';
-import { Person } from './icons.jsx';
+import portrait from '../assets/portrait.webp';
 
 export default function Contact({ revision }) {
   return (
@@ -10,7 +10,7 @@ export default function Contact({ revision }) {
         <p className="mail"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
       </div>
       <div className="sheet">
-        <figure className="portrait"><Person /><figcaption>Photo à venir</figcaption></figure>
+        <figure className="portrait"><img src={portrait} alt={CONTACT.name} width="1086" height="1448" /></figure>
         <table className="cartouche">
           <tbody>
             <tr><th scope="row">Auteur</th><td>{CONTACT.name}</td></tr>

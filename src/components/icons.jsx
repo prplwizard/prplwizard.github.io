@@ -14,7 +14,3 @@ export const Sun = () => (
 export const Check = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" strokeWidth="3.5" {...line}><path d="M5 12l5 5L20 7" /></svg>
 );
-
-export const Person = () => (
-  <svg width="56" height="56" viewBox="0 0 24 24" strokeWidth="1.2" {...line}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
-);
