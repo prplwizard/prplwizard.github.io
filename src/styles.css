@@ -109,6 +109,8 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:14px;c
 @keyframes flow{to{stroke-dashoffset:-24}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(min-width:900px){.story{height:330vh}.pin{position:sticky;top:64px;min-height:calc(100svh - 64px)}}
+/* Laptop screens: the pinned block must fit under the nav, so only the active step keeps its text. */
+@media(min-width:900px) and (max-height:900px){.pin{padding-block:20px}.steps ol{margin-top:16px;gap:10px}.steps li:not(.on) p{display:none}}
 @media(max-width:899px){.net{display:none}#circuit{min-width:560px}.hero-grid,.pin,.contact{grid-template-columns:minmax(0,1fr)}.hero-grid{align-items:start}}
 @media(max-width:600px){.nav .wrap{padding-block:10px}.sheet{grid-template-columns:minmax(0,1fr)}.portrait{border-right:0;border-bottom:1px solid var(--line)}.repo{grid-template-columns:minmax(0,1fr)}.repo .meta{grid-column:1;grid-row:auto;flex-direction:row;gap:16px;align-items:baseline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.wire.on .sig{opacity:0}.reveal .repo{opacity:1}}
